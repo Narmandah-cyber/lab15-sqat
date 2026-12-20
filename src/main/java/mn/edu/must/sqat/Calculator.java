@@ -18,13 +18,20 @@ public final class Calculator {
         return a - b;
     }
 
-    /** Хоёр тооны үржвэр. */
+    /**
+     * Хоёр тооны үржвэр.
+     *
+     * <p>Үр дүн int-ийн мужаас хэтэрвэл Java-гийн дүрмээр overflow хийнэ
+     * (жишээ нь {@code multiply(Integer.MAX_VALUE, 2) == -2}).</p>
+     */
     public int multiply(int a, int b) {
         return a * b;
     }
 
     /**
-     * Бүхэл хуваалт.
+     * Бүхэл хуваалт: үр дүн тэг рүү таслагдана ({@code divide(-7, 2) == -3}).
+     *
+     * <p>Цорын ганц overflow: {@code divide(Integer.MIN_VALUE, -1) == Integer.MIN_VALUE}.</p>
      *
      * @throws IllegalArgumentException b == 0 үед
      */

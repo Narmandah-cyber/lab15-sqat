@@ -75,6 +75,32 @@ class CalculatorTest {
     }
 
     @Test
+    @DisplayName("divide: хүртвэр 0 (review A2)")
+    void divideZeroDividend() {
+        assertEquals(0, calc.divide(0, 5));
+    }
+
+    @Test
+    @DisplayName("divide: сөрөг хуваарьтай таслагдах хуваалт (review A3)")
+    void divideNegativeDivisorTruncatesTowardZero() {
+        assertEquals(-3, calc.divide(7, -2));
+        assertEquals(3, calc.divide(-7, -2));
+    }
+
+    @Test
+    @DisplayName("multiply: int-ийн хязгаарт overflow (review A1)")
+    void multiplyOverflowWraps() {
+        assertEquals(-2, calc.multiply(Integer.MAX_VALUE, 2));
+        assertEquals(Integer.MIN_VALUE, calc.multiply(Integer.MIN_VALUE, 1));
+    }
+
+    @Test
+    @DisplayName("divide: MIN_VALUE / -1 overflow (self-review)")
+    void divideMinValueByMinusOneOverflows() {
+        assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, -1));
+    }
+
+    @Test
     @DisplayName("divide: 0-д хуваахад IllegalArgumentException")
     void divideByZeroThrows() {
         IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
